@@ -169,7 +169,7 @@ A recommended approach towards a new feature is via OpenSpec. As [per documentat
 - In the fresh session, on the same branch, use `@openspec-apply` to implement and make the tests pass.
 - If apply cannot make a test pass and believes the test is wrong (or is stuck after repeated attempts), it records a _test dispute_ under the affected task. Run `@he9-tdd <change-name>` again to pick up the dispute, resolve it, and update the record. Then resume apply in a fresh session.
 
-The `he9-tdd` flow records the contract in the change's task-tracking artifact (normally `tasks.md`); genuinely bulky evidence overflows to the change's `tdd-report.md`. On every run it first picks up test disputes and resolves them before any new test work.
+The `he9-tdd` flow records the contract in the change's task-tracking artifact (normally `tasks.md`); genuinely bulky evidence overflows to the change's `tdd-report.md`. On every run it first picks up test disputes and resolves them before any new test work. If the change's specs were revised since the tests were written, it also reconciles the suite: cases that encode the old scenario are rewritten or deleted, new scenarios get cases, and a rewritten assertion must be re-proved RED before production code changes.
 
 The persistent GREEN-phase and dispute policies should live in the project's `openspec/conventions.md`, referenced from `AGENTS.md` and OpenSpec's project context (use example from `conventions-template.md` as your starting point). CI should still enforce the required passing checks.
 

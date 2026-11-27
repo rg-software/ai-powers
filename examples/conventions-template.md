@@ -10,7 +10,8 @@
 
      Who reads what — keep these sections if you use the matching flows:
        he9-tdd (Step 0)     Testing Standards: runner, modes, test root,
-                            single-test command, reference test
+                            single-test command, reference test, scenario
+                            declaration, optional coverage-check command
        he9-tdd (disputes)   Test disputes: record format and statuses
        he9-start            Branch Naming
        he9-spec-review      Spec Authoring (assertability rule) + existing specs
@@ -42,6 +43,8 @@
 - Affected-test command: <exact command to run a single test or a filter — this is what iteration and `he9-tdd` use>.
 - Full-suite command (the CI build gate): <command>.
 - Canonical reference test to mirror for imports, mocks, helpers: <file, or none>.
+- Scenario declaration: <how a test names the spec scenario it enforces. Default when omitted: the scenario heading text appears, whitespace- and case-normalized, in the test's name, annotation, comment, or data value - override here when the stack has a native marker>.
+- Coverage check command (optional): <command that verifies every scenario has a declared case and every declaration resolves; omit if not automated. Run it in CI so the mapping cannot rot>.
 - A bug fix ships with a regression test that reproduced the failure before the fix, verified red-for-the-right-reason, unless the human explicitly waives it.
 
 ### TDD handoff (he9-tdd → apply)
@@ -50,8 +53,9 @@ When a change has prewritten RED tests, they encode the intended implementation 
 
 - Read the change's per-task RED results in its `tasks.md` (scenario→test mapping, commands, one-line failures) plus the listed test/fixture files before writing code. `tdd-report.md`, when present, holds overflow evidence — diagnostic runs, fixture details — cited from those entries.
 - Map existing tests to the change's scenarios before adding tests. Reuse or extend existing coverage; do not duplicate equivalent cases.
-- Implement the specified behavior until the change's tests and the required regression suite pass. If blocked, report the blocker rather than claiming completion.
+- Implement the specified behavior until the change's tests and the required regression suite pass. If blocked, report the blocker rather than claiming completion. Acceptance is the scenario satisfied; a green suite is evidence, not the goal.
 - Do not weaken assertions, skip tests, or reinterpret expected behavior merely to obtain GREEN. If a test conflicts with the approved specs, explain the conflict and ask before changing either.
+- A revised spec is a reconciliation trigger, not a failure to silence: when the change's delta spec changed or removed a scenario after its tests were written, the cases encoding the old contract are stale. The testing side rewrites, deletes, or adds them - never the implementing side to obtain GREEN. Re-prove RED for a rewritten assertion against the old behaviour before production code changes. If it passes immediately, either the revision was a clarification or the implementation moved first - record which, and claim no coverage for the latter.
 - Prewritten tests are not necessarily exhaustive: add tests for genuine uncovered behavior where needed.
 - Report the commands run and their results. Tests that could not run are unverified, not GREEN.
 
