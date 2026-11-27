@@ -34,7 +34,7 @@ jobs:
           # lives outside skills/, because CI dispatches it with
           # `opencode run --agent` (V2 removed `--command`).
           for name in code-review-expert he9-commit he9-debt he9-push-pr he9-review \
-                      he9-review-contract he9-start receiving-code-review; do
+                      he9-review-contract he9-spec-review he9-start he9-tdd receiving-code-review; do
             [ -f "skills/${name}/SKILL.md" ] || { echo "missing skill: ${name}"; exit 1; }
           done
           [ -f "ci/agents/he9_pr_review.md" ] || { echo "missing server agent: he9_pr_review"; exit 1; }
