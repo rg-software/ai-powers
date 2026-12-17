@@ -135,7 +135,7 @@ The proposed Github/Gitea setup is optimized for a typical "git-flow" based proc
 		- Use `openspec-propose` flow to generate specs.
 		- Use `he9-spec-review` flow to identify & fix gaps.
 		- Use `he9-tdd` flow to generate failing tests.
-		- Use `openspec-apply` flow _in a new session_ to satisfy tests.
+		- Use `openspec-apply` flow _in a fresh session_ to satisfy tests.
 3) Once the issue is resolved:
 	- perform local cleanup/refactoring if needed;
 	- do self-code review and address identified issues using `he9-review`;
